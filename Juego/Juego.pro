@@ -7,11 +7,17 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
-    main.cpp \
-    mainwindow.cpp
+    core/main.cpp \
+    core/mainwindow.cpp \
+    entities/character.cpp \
+    entities/sower.cpp
 
 HEADERS += \
-    mainwindow.h
+    core/gamestate.h \
+    entities/character.h \
+    entities/entity.h \
+    core/mainwindow.h \
+    entities/sower.h
 
 FORMS += \
     mainwindow.ui
