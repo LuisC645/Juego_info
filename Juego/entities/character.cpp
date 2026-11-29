@@ -1,42 +1,76 @@
-#ifndef CHARACTER_H
-#define CHARACTER_H
+#include "character.h"
 
-#include "entity.h"
-
-class Character : public Entity
+namespace
 {
-public:
-    // Inicializa personaje
-    Character();
+constexpr float FLOOR_Y = 500.0f;
+constexpr float ARENA_WIDTH = 1280.0f;
+constexpr float GRAVITY = 1500.0f;
+constexpr unsigned char MAX_HEALTH = 100;
+}
 
-    // Aplica daño
-    void takeDamage(unsigned char amount);
+// Inicializa personaje
+Character::Character()
+{
+    invincibilityDuration = 0.0f;
 
-    // Getters
-    unsigned char getHealth() const { return health; }
-    unsigned char getMaxHealth() const;
+    resetCharacter(0.0f);
+}
 
-    bool getIsFacingRight() const { return isFacingRight; }
-    bool getIsGrounded() const { return isGrounded; }
-    bool getIsInvincible() const { return invincibilityTimer > 0.0f; }
-    bool getIsMoving() const { return velocity.x() != 0.0f; }
+// Aplica daño
+void Character::takeDamage(unsigned char amount)
+{
+    if (getIsInvincible() || !active){ return; }
 
-protected:
-    // Restaura salud y posicion
-    void resetCharacter(float startX);
+    if (amount >= health)
+    {
+        health = 0;
+        active = false;
+    }
+    else
+    {
+        health -= amount;
+    }
 
-    // Aplica gravedad, piso y limites
-    void applyPhysics(float dt);
+    invincibilityTimer = invincibilityDuration;
+}
 
-protected:
-    unsigned char health;
+// Obtiene salud maxima
+unsigned char Character::getMaxHealth() const
+{
+    return MAX_HEALTH;
+}
 
-    bool isFacingRight;
-    bool isGrounded;
+// Restaura salud y posicion
+void Character::resetCharacter(float startX)
+{
+    position = QVector2D(startX, FLOOR_Y - height);
+    velocity = QVector2D(0.0f, 0.0f);
 
-    // Invencibilidad
-    float invincibilityTimer;
-    float invincibilityDuration;
-};
+    health = MAX_HEALTH;
+    isGrounded = true;
+    invincibilityTimer = 0.0f;
+    active = true;
+}
 
-#endif // CHARACTER_H
+// Aplica gravedad, piso y limites
+void Character::applyPhysics(float dt)
+{
+    invincibilityTimer -= dt;
+
+    // Movimiento parabolico en el aire
+    if (!isGrounded){ velocity.setY(velocity.y() + GRAVITY * dt); }
+
+    position += velocity * dt;
+
+    // Piso
+    if (position.y() + height >= FLOOR_Y)
+    {
+        position.setY(FLOOR_Y - height);
+        velocity.setY(0.0f);
+        isGrounded = true;
+    }
+
+    // Limites del area
+    if (position.x() < 0.0f){ position.setX(0.0f); }
+    if (position.x() + width > ARENA_WIDTH){ position.setX(ARENA_WIDTH - width); }
+}

@@ -1,0 +1,25 @@
+<RCC>
+    <qresource prefix="/new/prefix1">
+        <file>resources/background.png</file>
+        <file>resources/menu.png</file>
+        <file>resources/sower_idle.png</file>
+        <file>resources/sower_idle_left.png</file>
+        <file>resources/sower_run.png</file>
+        <file>resources/sower_run_left.png</file>
+        <file>resources/sower_jump.png</file>
+        <file>resources/sower_jump_left.png</file>
+        <file>resources/sower_attack.png</file>
+        <file>resources/sower_attack_left.png</file>
+        <file>resources/commander_idle.png</file>
+        <file>resources/commander_idle_left.png</file>
+        <file>resources/commander_attack.png</file>
+        <file>resources/commander_attack_left.png</file>
+        <file>resources/banana.png</file>
+        <file>resources/banana_left.png</file>
+        <file>resources/copper_ball.png</file>
+        <file>resources/menu.wav</file>
+        <file>resources/game.wav</file>
+        <file>resources/throw.wav</file>
+        <file>resources/hit.wav</file>
+    </qresource>
+</RCC>
