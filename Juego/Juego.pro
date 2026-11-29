@@ -9,14 +9,20 @@ CONFIG += c++17
 SOURCES += \
     core/main.cpp \
     core/mainwindow.cpp \
+    entities/agent.cpp \
     entities/character.cpp \
+    entities/commander.cpp \
+    entities/projectile.cpp \
     entities/sower.cpp
 
 HEADERS += \
     core/gamestate.h \
+    entities/agent.h \
     entities/character.h \
+    entities/commander.h \
     entities/entity.h \
     core/mainwindow.h \
+    entities/projectile.h \
     entities/sower.h
 
 FORMS += \
